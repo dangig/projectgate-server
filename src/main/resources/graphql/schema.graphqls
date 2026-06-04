@@ -1,0 +1,66 @@
+# GraphQL schema for the projectgate "projects" API.
+# Served at http://localhost:8080/projects (see spring.graphql.path).
+
+type Project {
+  id: Int!
+  name: String!
+  gate: Int!
+  startDate: String!          # ISO-8601 string, stored verbatim
+  department: String!         # "Market" | "Finance" | "Development"
+  approved: Boolean!
+  comments: String!
+}
+
+type ProjectsPage {
+  items: [Project!]!
+  itemCount: Int!
+}
+
+input PaginationInput {
+  page: Int!                  # zero-based page index
+  pageSize: Int!
+}
+
+input ProjectSortInput {
+  field: String!
+  sort: String                # "asc" | "desc"
+}
+
+input ProjectFilterInput {
+  field: String!
+  operator: String!           # contains | equals | startsWith | endsWith | > | <
+  value: String
+}
+
+input ProjectInput {
+  name: String!
+  gate: Int!
+  startDate: String!
+  department: String!
+  approved: Boolean!
+  comments: String!
+}
+
+input ProjectUpdateInput {
+  name: String
+  gate: Int
+  startDate: String
+  department: String
+  approved: Boolean
+  comments: String
+}
+
+type Query {
+  projects(
+    pagination: PaginationInput!
+    sort: [ProjectSortInput!]
+    filter: [ProjectFilterInput!]
+  ): ProjectsPage!
+  project(id: Int!): Project
+}
+
+type Mutation {
+  createProject(input: ProjectInput!): Project!
+  updateProject(id: Int!, input: ProjectUpdateInput!): Project!
+  deleteProject(id: Int!): Boolean
+}
