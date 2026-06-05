@@ -44,8 +44,8 @@ public class WebConfig {
 
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         // Apply the policy to the GraphQL endpoint (and any sub-paths).
-        source.registerCorsConfiguration("/projects/**", config);
-        source.registerCorsConfiguration("/projects", config);
+        source.registerCorsConfiguration("/graphql/**", config);
+        source.registerCorsConfiguration("/graphql", config);
 
         return new CorsFilter(source);
     }
