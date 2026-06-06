@@ -4,7 +4,7 @@ Reference GraphQL server for the [`projectgate`](../projectgate) front-end.
 Built with **Spring Boot 4 / Java 26**, **Spring for GraphQL**, and **Spring Data
 JPA** on **PostgreSQL**.
 
-The GraphQL API is served at **`http://localhost:8080/projects`**.
+The GraphQL API is served at **`http://localhost:8080/graphql`**.
 
 ## Prerequisites
 
